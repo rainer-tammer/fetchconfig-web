@@ -280,9 +280,12 @@
         Hostname and Site, and <strong>sysLocation</strong> (the device's own
         SNMP location string) after Site (a dash for a device with no inventory
         yet). Narrow the list with the <strong>model</strong>
-        and <strong>site</strong> drop-downs and the <strong>Device-ID</strong>
+        and <strong>site</strong> drop-downs, the <strong>Device-ID</strong>
         and <strong>Hostname</strong> filter boxes (each matches anywhere in that
-        column). The site drop-down also offers <strong>(no site)</strong>, which
+        column), and &mdash; when the SNMP inventory is present &mdash; an
+        <strong>HW Model</strong> drop-down (its <em>(all HW models)</em> default
+        includes devices with no model). The site drop-down also offers
+        <strong>(no site)</strong>, which
         picks out the devices that carry no <code>site=</code> tag. The filters
         combine;
         <strong>Clear filter</strong> resets them, and your choices are

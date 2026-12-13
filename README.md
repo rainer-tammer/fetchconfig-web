@@ -30,9 +30,10 @@ title bar's nav row:
 1. Login against the PostgreSQL user database (see "Configuration" and the
    `fetchconfig-web-dbsetup.pl` setup script below).
 2. List all Device-IDs (parsed from the fetchconfig device table) with their
-   Model, Hostname and Site, plus a model dropdown, a site dropdown and
-   Device-ID / Hostname filter boxes (all remembered in a cookie across
-   navigation), sortable columns, and a **Statistics** panel (total device
+   Model, Hostname and Site, plus a model dropdown, a site dropdown,
+   Device-ID / Hostname filter boxes and -- when the SNMP inventory is present --
+   an **HW Model** dropdown (all remembered in a cookie across navigation),
+   sortable columns, and a **Statistics** panel (total device
    count, a live "devices filtered" count, and a per-model breakdown) that folds
    into a slim tab on the right browser edge -- folded by default, click to open,
    the choice remembered per browser. The Hostname column sorts IPv4 addresses in

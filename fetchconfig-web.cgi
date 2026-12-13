@@ -6673,6 +6673,21 @@ sub show_device_list {
         my %by_site;
         $by_site{ $_->{site} }++ for grep { defined $_->{site} && $_->{site} ne '' } @$devices;
         my @site_codes = sort keys %by_site;
+
+        # Distinct HW models (from the SNMP inventory) among the listed devices,
+        # for the HW Model filter. Keyed by lower-case value (matching each row's
+        # data-hwmodel) with the original-case string kept for the label. Built
+        # only when inventory is available; a device with no model is not listed
+        # here and matches the default "(all HW models)".
+        my %hw_seen;
+        if ($inv_cols) {
+            for my $d (@$devices) {
+                my $iv = $DEVICE_INVENTORY{ $d->{id} } or next;
+                my $m  = defined $iv->{model} ? $iv->{model} : '';
+                $hw_seen{ lc $m } = $m if $m ne '' && !exists $hw_seen{ lc $m };
+            }
+        }
+
         # Site codes carry a description from the DB; the filter dropdown shows
         # "code / description" while the option VALUE (and the table Site column)
         # stay the bare code, so the client-side filter is unaffected.
@@ -6697,6 +6712,14 @@ sub show_device_list {
             . qq{placeholder="Filter device&hellip;" autocomplete="off">\n};
         print qq{<input type="text" id="host-filter" class="filter-box" }
             . qq{placeholder="Filter hostname&hellip;" autocomplete="off">\n};
+        if ($inv_cols) {
+            print qq{<select id="hwmodel-filter" class="filter-select">\n};
+            print qq{<option value="">(all HW models)</option>\n};
+            for my $k (sort keys %hw_seen) {
+                print qq{<option value="} . esc($k) . qq{">} . esc($hw_seen{$k}) . qq{</option>\n};
+            }
+            print qq{</select>\n};
+        }
         print qq{<select id="site-filter" class="filter-select">\n};
         print qq{<option value="">(all sites)</option>\n};
         for my $sc (@site_codes) {
@@ -6899,6 +6922,7 @@ sub device_filter_script {
 (function () {
     var modelInput   = document.getElementById('model-filter');   // <select>
     var siteInput    = document.getElementById('site-filter');     // <select>
+    var hwInput      = document.getElementById('hwmodel-filter');  // <select> (inventory only)
     var devInput     = document.getElementById('dev-filter');
     var hostInput    = document.getElementById('host-filter');
     var clearBtn     = document.getElementById('clear-filter');
@@ -6929,7 +6953,8 @@ sub device_filter_script {
         var cv = '';                         // comment filter removed; slot kept for cookie compat
         var ps = pageSizeSel ? pageSizeSel.value : '100';
         var sv = siteInput ? siteInput.value : '';
-        setCookie([mv, dv, hv, cv, ps, sv].map(encodeURIComponent).join('|'));
+        var hw = hwInput ? hwInput.value : '';
+        setCookie([mv, dv, hv, cv, ps, sv, hw].map(encodeURIComponent).join('|'));
     }
     function restoreFilters() {
         var raw = getCookie();
@@ -6958,6 +6983,12 @@ sub device_filter_script {
                 if (siteInput.options[k].value === sv) { siteInput.value = sv; break; }
             }
         }
+        var hw = p[6] ? decodeURIComponent(p[6]) : '';   // 7th slot, added after sv
+        if (hwInput && hw) {
+            for (var h = 0; h < hwInput.options.length; h++) {
+                if (hwInput.options[h].value === hw) { hwInput.value = hw; break; }
+            }
+        }
     }
 
     // A row matches the current filter? Model = exact (empty = all);
@@ -6965,14 +6996,17 @@ sub device_filter_script {
     function matches(row) {
         var mq = modelInput ? modelInput.value : '';
         var sq = siteInput ? siteInput.value : '';
+        var hwq = hwInput ? hwInput.value : '';
         var dq = devInput ? devInput.value.trim().toLowerCase() : '';
         var hq = hostInput ? hostInput.value.trim().toLowerCase() : '';
         var model   = row.getAttribute('data-model') || '';
         var site    = row.getAttribute('data-site') || '';
+        var hwmodel = row.getAttribute('data-hwmodel') || '';
         var dev     = row.getAttribute('data-dev') || '';
         var host    = row.getAttribute('data-host') || '';
         return (mq === '' || model === mq) &&
                (sq === '' || site === sq) &&
+               (hwq === '' || hwmodel === hwq) &&
                (dq === '' || dev.indexOf(dq) !== -1) &&
                (hq === '' || host.indexOf(hq) !== -1);
     }
@@ -7031,6 +7065,7 @@ sub device_filter_script {
     function onFilterChange() { syncSiteTitle(); page = 0; render(); saveFilters(); }
     if (modelInput)   modelInput.addEventListener('change', onFilterChange);
     if (siteInput)    siteInput.addEventListener('change', onFilterChange);
+    if (hwInput)      hwInput.addEventListener('change', onFilterChange);
     if (devInput)     devInput.addEventListener('input', onFilterChange);
     if (hostInput)    hostInput.addEventListener('input', onFilterChange);
     if (pageSizeSel)  pageSizeSel.addEventListener('change', onFilterChange);
@@ -7038,6 +7073,7 @@ sub device_filter_script {
         clearBtn.addEventListener('click', function () {
             if (modelInput)   modelInput.value = '';
             if (siteInput)    siteInput.value = '';
+            if (hwInput)      hwInput.value = '';
             if (devInput)     devInput.value = '';
             if (hostInput)    hostInput.value = '';
             syncSiteTitle();

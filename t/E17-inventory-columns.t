@@ -37,6 +37,12 @@ like($src, qr/data-vendor="/,                     'list rows carry data-vendor (
 like($src, qr/data-hwmodel="/,                    'list rows carry data-hwmodel');
 like($src, qr/data-key="syslocation">sysLocation/,'list page: sortable sysLocation header (between Site and Comment)');
 like($src, qr/data-syslocation="/,                'list rows carry data-syslocation (for sort)');
+# HW Model filter: a <select> between the hostname and site filters, built from
+# the distinct inventory models, with an "(all HW models)" default.
+like($src, qr/<select id="hwmodel-filter"/,       'list page: HW Model filter select');
+like($src, qr/\(all HW models\)/,                 'HW Model filter has an "(all) default"');
+like($src, qr/hwq === '' \|\| hwmodel === hwq/,   'matches() applies the HW Model filter (exact, empty = all)');
+like($src, qr/var hwInput\s+= document.getElementById\('hwmodel-filter'\)/, 'HW Model select is wired in JS');
 unlike($src, qr/<th>Comment<\/th>/,               'list page: the Comment column is removed');
 # the list page loads the same inventory summary, gated the same way
 like($src, qr/device_inventory_summary_init\(\);\s*\n\s*my \$inv_cols/,
