@@ -39,13 +39,21 @@ recommends 'Filesys::Df', '0';
 # changed passwords fall back to the legacy Apache MD5 ($apr1$) format, so this
 # is a security-relevant option rather than a cosmetic one.
 recommends 'Crypt::Bcrypt', '0';
-# Required for STARTTLS/SSL on the password-reset mail (EMAIL = 1). Net::SMTP
-# itself is core (libnet); this is what gives it TLS. Note: Net::SMTP::SSL is
-# NOT used and must not be installed in its place.
+# Required for STARTTLS/SSL on the password-reset mail (EMAIL = 1) and for the
+# TLS layer of LDAPS/STARTTLS logins (ENABLE_LDAP > 0). Net::SMTP itself is core
+# (libnet); this is what gives it TLS. Note: Net::SMTP::SSL is NOT used and must
+# not be installed in its place.
 recommends 'IO::Socket::SSL', '0';
 # Enables the persistent FastCGI accept loop (mod_fcgid). Without it the script
 # runs as plain CGI. CGI::Fast is NOT used and is not a dependency.
 recommends 'FCGI', '0';
+# Enables LDAP(S) authentication (ENABLE_LDAP > 0): the directory bind and the
+# admin "Test connection" tool. The perl-ldap distribution provides both
+# Net::LDAP and Net::LDAPS. Loaded lazily; with LDAP off it is never touched.
+recommends 'Net::LDAP', '0';
+# Decodes an uploaded root-CA certificate for display on the LDAP server page.
+# Only that display needs it -- TLS verification itself does not.
+recommends 'Crypt::OpenSSL::X509', '0';
 
 # --- test suite ------------------------------------------------------------
 on 'test' => sub {

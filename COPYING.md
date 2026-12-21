@@ -9,7 +9,7 @@ licenses.
 
 ## Mermaid -- MIT License
 
-Bundled as `js/mermaid.min.js` (Mermaid 12.2.0). Used by the Template viewer to
+Bundled as `js/mermaid.min.js` (Mermaid 12.4.1). Used by the Template viewer to
 render the template state-machine diagram in the browser.
 
 ```

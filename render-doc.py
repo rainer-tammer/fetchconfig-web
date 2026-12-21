@@ -234,8 +234,6 @@ STYLE = r"""<style>
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
   }
 
   .sidebar{
@@ -1252,7 +1250,7 @@ sections = chr(10).join(sec_html)
 if _uses_mermaid[0]:
     mermaid_script = (
         u'<script type="module">\n'
-        u'  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";\n'
+        u'  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";\n'
         u'  mermaid.initialize({ startOnLoad: true, theme: "neutral" });\n'
         u'</script>'
     )

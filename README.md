@@ -89,7 +89,7 @@ title bar's nav row:
     without backups" and "consistent backup suffixes" scans, the audit log,
     login failures, disk space, the fetchconfig log viewer, templates, the
     report-logo upload, orphaned-notes cleanup, the site-assignment check, and
-    the e-mail setup check.
+    the email setup check.
 11. **Help** menu -> a description of the application, editable without
     touching the script (see "Help page" below).
 
@@ -464,7 +464,7 @@ Format and loading:
 - **`SHOW_RENDER_TIME`** (`0`|`1`, default `0`): the universal switch for the
   load/render-time displays. When `1`, the device list, status, log and
   template-list pages show their "... load time" line, and the device-table
-  editor shows its render time in gray at the bottom-right. A diagnostic aid;
+  editor shows its render time in grey at the bottom-right. A diagnostic aid;
   off by default, so none of these appear unless enabled.
 - **`ENABLE_DASHBOARD`** (`0`|`1`, default `0`): show the **Backup Dashboard**
   (see [Backup Dashboard](#backup-dashboard) under Part 3). The dashboard reads the
@@ -676,7 +676,7 @@ it to display something else. `COPYRIGHT` is read from the config file.
       particular the `email:` line must be present or fetchconfig has no
       recipient and sends no backup-summary notification. (An earlier
       version passed only `default:` lines, which silently suppressed the
-      e-mail on WEB-UI backups.)
+      email on WEB-UI backups.)
   `find_directive_lines()` does no per-model filtering or deduplication --
   it passes every directive through in file order and lets `fetchconfig.pl`'s
   own matching apply the right ones, exactly as loading the full table on
@@ -1189,7 +1189,7 @@ names are: `cisco-ios`, `procurve`, `comware`, `zyxel`, `aruba-cx`, `nexus`,
 `mediant`, `json`, `xml`, `generic`. So a template can declare its output
 syntax once (via `syntax_style`) and every `generic` device using it is
 highlighted correctly, with the `GENERIC_SYNTAX` config and content detection
-as fallbacks. With `SHOW_RENDER_TIME = 1`, a gray line below the config shows the highlighting scheme that was actually chosen and, for a template-backed device, the template file it resolved from -- useful for verifying which scheme a device ends up with.
+as fallbacks. With `SHOW_RENDER_TIME = 1`, a grey line below the config shows the highlighting scheme that was actually chosen and, for a template-backed device, the template file it resolved from -- useful for verifying which scheme a device ends up with.
 
 A Cisco IOS highlighter is registered for `cisco-ios` and `cisco-ios-ssh`.
 It's a lightweight, line-oriented colouriser (not a full grammar): comment/
@@ -1484,7 +1484,7 @@ on the table as three tabs -- **Devices**, **Defaults (per model)**, and
   `smtp=host` plus a separate `port=<n>` -- and an explicit `port=` wins over
   a port in the host, which wins over the default (25 for `tls=off`/`starttls`,
   465 for `tls=ssl`). `footer` is the copyright /
-  attribution text shown in the summary e-mail's footer (the trailing
+  attribution text shown in the summary email's footer (the trailing
   " - Version <n>" is appended automatically; the value must not contain a
   comma, since commas separate options). `tls` is a drop-down selecting the
   SMTP transport security: `off` (default, plain SMTP), `starttls` (upgrade an
@@ -1800,7 +1800,7 @@ a fetch). `directory: fetch_run none` **disables** `on_fetch_run` entirely
 `directory: fetch_run $CMD1 /path` allows commands under that directory. Because
 `on_fetch_run` is `<directory>/<command with options>`, the editor shows it as
 **two fields** -- a directory drop-down (the `$ALIAS`, with the expanded path in
-gray) and a command-plus-options text field -- combined into
+grey) and a command-plus-options text field -- combined into
 `$CMD1/command -options` on save. A full path in the command is reduced to its
 alias on save, like the other directories. If no `fetch_run` line exists at all,
 `on_fetch_run` is unrestricted (free text).
@@ -1847,7 +1847,7 @@ allow-listed report directory). `directory: report none` disables reporting
 `directory: report $REP /path` allows a report directory. The Email-notification
 tab exposes the report options: `report_dir` (a drop-down of the allowed report
 aliases), `write_report` (on/off), `email_max_diff` (device-count threshold for
-including diffs in the e-mail; 0 = none), `web_report_url` (the URL of the
+including diffs in the email; 0 = none), `web_report_url` (the URL of the
 fetchconfig-web Report page, e.g. `http(s)://host/.../fetchconfig-web.cgi?action=report`),
 `report_logo` (a logo file name inside the report directory, embedded at
 250x50 px -- in the editor this is a **drop-down** of the image files
@@ -1874,7 +1874,7 @@ written back verbatim from disk. When the allow-list is present:
   `on_fetch_run`'s directory part) become **drop-downs of the allowed entries**.
   Each option shows both its `$ALIAS` **and** the directory it expands to
   (e.g. `$TEMPLATE1 -- /usr/local/fetchconfig/templates`), with the selected
-  directory also shown in gray beside the field. A stored value that is not on
+  directory also shown in grey beside the field. A stored value that is not on
   the list is shown as a disabled *"(current, not allowed)"* option.
 * When a device option's value equals the value from its model's `default:`
   line (`repository`, `on_fetch_run`'s directory, or `template_dir` on a
@@ -2261,7 +2261,7 @@ other comments and blank lines are skipped). The file is parsed exactly like
 the application reads it: the first `=` splits key and value, both are
 trimmed, one pair of surrounding quotes is stripped, and the last occurrence
 of a key wins. After the file's keys, a final group *Not in config file*
-lists every known key that is absent, in gray, with its default.
+lists every known key that is absent, in grey, with its default.
 
 Status:
 
@@ -2270,9 +2270,9 @@ Status:
   key (`REPOSITORY`), a value outside the range (e.g. `HTTPS_ENABLED = yes`,
   where the application silently uses the default), or an earlier duplicate
   ("overridden by line N"); the reason is shown under the status;
-- `nonexistent` (gray) -- not in the file; the default applies.
+- `nonexistent` (grey) -- not in the file; the default applies.
 
-The Default column is always gray. `DBpass`, and any unknown key that looks
+The Default column is always grey. `DBpass`, and any unknown key that looks
 like a password (e.g. a mistyped `DBpasswd`), is shown as `****`; a malformed
 line containing "pass" is not shown at all. A config file with an invalid
 integer, an invalid URL path or a missing required key never gets this far --
@@ -2287,7 +2287,7 @@ read-only) showing free space for the repository directories (every distinct
 per-device/default `repository=`, resolved through the allow-list) and the `report_dir`, **grouped by filesystem** -- one table per
 filesystem, titled "Filesystem 1", "Filesystem 2", and so on. Because every
 directory in a table is on the same filesystem, the free/total/use% figures are
-read once and shown on the first directory (in black) and repeated in gray on the
+read once and shown on the first directory (in black) and repeated in grey on the
 rest; "unknown" is shown if a filesystem's figures cannot be read, and
 directories that do not exist are listed under an "Unavailable" table.
 A **Source** column marks each directory as `configured` (in use: a

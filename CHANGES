@@ -35,17 +35,17 @@ LDAP(S) authentication
 - Switching an account to LDAP scrubs its local password (random value), so a
   previously known password cannot resurface; switching back to local then needs
   a Reset password. LDAP users cannot change or reset a password in the app -- a
-  reset request e-mails a help-desk notice, never a reset link.
+  reset request emails a help-desk notice, never a reset link.
 
 User management
 ---------------
 
 - Rename a user (short name to full UPN) in one transaction, repointing site
   access, reset tokens, audit history and the login-throttle key.
-- E-mail addresses are unique across accounts; a duplicate is rejected.
+- Email addresses are unique across accounts; a duplicate is rejected.
 - The user list gains an Auth column (local / LDAP) and Edit / Rename tools;
   Reset password is greyed for admin and LDAP accounts.
-- The Forgot password? form now takes username and/or e-mail in two explicit
+- The Forgot password? form now takes username and/or email in two explicit
   fields, so a UPN login name is never mistaken for an address.
 
 Device list
@@ -82,7 +82,7 @@ Per-device UI text size. No database change, no configuration change.
 - The size is applied by page_head() on the first server paint (html{font-
   size}), so there is no flash, and switched live by the control with no page
   reload. The whole layout rescales from that one anchor because the UI is em-
-  relative; the dashboard donut now scales with it too (sized in em). The e-mail
+  relative; the dashboard donut now scales with it too (sized in em). The email
   template keeps its fixed size.
 - The cookie value is whitelisted to the three levels; an unknown or tampered
   value falls back to normal and never reaches the stylesheet.
@@ -1229,7 +1229,7 @@ A large release: per-site access control and a rewritten device-table editor.
   side from the table so they cannot be forged and written back verbatim,
   armored with "must be edited on the server" comments (shown red in the Setup
   view). When present, the editor's repository=, template_dir= and on_fetch_run
-  fields become drop-downs of the allowed aliases (expanded path shown in gray;
+  fields become drop-downs of the allowed aliases (expanded path shown in grey;
   on_fetch_run splits into a directory + a command field), saved lines store the
   $ALIAS, and a table using a directory not on the list cannot be saved.
 - New config keys FONT_BASE_URL, IMAGE_BASE_URL, HELP_BASE_URL (URL-path bases,

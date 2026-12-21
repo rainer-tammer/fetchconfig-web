@@ -81,7 +81,7 @@ HINT
 
 WriteMakefile(
     NAME          => 'fetchconfig_web',
-    VERSION       => '2.08',
+    VERSION       => '2.19',
     AUTHOR        => 'Rainer Tammer',
     ABSTRACT      => 'Web front-end for the fetchconfig network device configuration backup tool',
     LICENSE       => 'gpl_3',
@@ -98,6 +98,27 @@ WriteMakefile(
     # The test suite only needs core Test::More.
     TEST_REQUIRES => {
         'Test::More' => 0,
+    },
+
+    # Optional modules, each enabling one capability; the application degrades
+    # gracefully without them, so they are "recommends", not hard prerequisites
+    # (the explicit check above deliberately does not enforce them). This mirrors
+    # the "recommends" block in cpanfile and keeps the generated META / the
+    # GitHub dependency graph accurate.
+    META_MERGE => {
+        'meta-spec' => { version => 2 },
+        prereqs => {
+            runtime => {
+                recommends => {
+                    'Filesys::Df'          => 0,  # Tools -> Disk space figures
+                    'Crypt::Bcrypt'        => 0,  # bcrypt password hashing
+                    'IO::Socket::SSL'      => 0,  # TLS for reset mail and LDAP(S)
+                    'FCGI'                 => 0,  # persistent FastCGI accept loop
+                    'Net::LDAP'            => 0,  # LDAP(S) auth (perl-ldap)
+                    'Crypt::OpenSSL::X509' => 0,  # decode uploaded root CA for display
+                },
+            },
+        },
     },
 
     # No installable modules on purpose (see the note above and MY::install).

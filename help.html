@@ -65,7 +65,7 @@
 <div class="fchelp" id="help-top">
 
 <div class="help-header">
-  <h1>fetchconfig-web &mdash; User Guide</h1>
+  <h1>fetchconfig-web -- User Guide</h1>
   <p class="lead"><strong>fetchconfig-web</strong> is a web front-end for
   <code>fetchconfig</code>, the tool that backs up network-device configurations
   on this network. It keeps no copy of its own and re-implements none of the
@@ -137,7 +137,7 @@
         <li><a href="#help-debug">Device debug logs</a></li>
         <li><a href="#help-diskspace">Disk space</a></li>
         <li><a href="#help-cfg">Show fetchconfig-web.cfg</a></li>
-        <li><a href="#help-email">E-mail setup &amp; report logo</a></li>
+        <li><a href="#help-email">Email setup &amp; report logo</a></li>
         <li><a href="#help-schedule">Show schedule</a></li>
         <li><a href="#help-schedlog">Last schedule log</a></li>
       </ul>
@@ -167,20 +167,20 @@
   left opens the <strong>About</strong> dialog. Which menus you see depends on
   your permissions:</p>
   <ul>
-    <li><strong>Devices</strong> <span class="badge all">everyone</span> &mdash;
+    <li><strong>Devices</strong> <span class="badge all">everyone</span> --
         Devices (the home page after login), Device backup status, Backup
         reports, Device notes.</li>
     <li><strong>Setup devices</strong> <span class="badge edit">editors</span>
-        &mdash; Device table, Edit device table, Bulk edit devices. A site-limited
+        -- Device table, Edit device table, Bulk edit devices. A site-limited
         editor sees only Edit device table.</li>
-    <li><strong>Tools</strong> <span class="badge">admins only</span> &mdash; each
+    <li><strong>Tools</strong> <span class="badge">admins only</span> -- each
         maintenance tool on its own page (see <a href="#help-tools">Part 5</a>).</li>
-    <li><strong>User</strong> &mdash; Change your password and Change your email
+    <li><strong>User</strong> -- Change your password and Change your email
         (everyone); Users, Add user and Sites (admins only).</li>
-    <li><strong>Dashboard</strong> &mdash; Overview and Changes (everyone; a
+    <li><strong>Dashboard</strong> -- Overview and Changes (everyone; a
         site-limited user sees only their own sites) and All devices (admins).
         Appears only when your administrator has enabled the dashboard.</li>
-    <li><strong>Help</strong> &mdash; this guide, the two
+    <li><strong>Help</strong> -- this guide, the two
         <em>additional help</em> sections, and About
         (see <a href="#help-helpmenu">Help menu &amp; About</a>).</li>
   </ul>
@@ -198,11 +198,11 @@
         especially on a shared computer.</li>
     <li>Repeated failed logins for a username or from one address are temporarily
         throttled to slow down guessing; a successful login clears the counter.</li>
-    <li><strong>Forgot your password?</strong> If password-reset e-mail is
+    <li><strong>Forgot your password?</strong> If password-reset email is
         enabled on this installation, the login page shows a
         <strong>Forgot password?</strong> link. The form asks for your
-        <em>username</em> and/or your <em>e-mail address</em> &mdash; enter
-        whichever you know &mdash; and, if it matches an account, e-mails a
+        <em>username</em> and/or your <em>email address</em> -- enter
+        whichever you know -- and, if it matches an account, emails a
         time-limited reset link to the address on file. If it is not enabled, ask
         an administrator to reset it for you (see <a href="#help-users">Users</a>).</li>
     <li><strong>LDAP (directory) accounts.</strong> If your administrator has set
@@ -210,7 +210,7 @@
         Active Directory), log in with your <strong>directory username</strong>
         (usually your full <code>name@domain</code>) and your
         <strong>directory password</strong>. If the directory cannot be reached,
-        you'll see <em>&ldquo;Login is currently not possible&rdquo;</em> &mdash;
+        you'll see <em>&ldquo;Login is currently not possible&rdquo;</em> --
         this is a temporary server condition, not a wrong password; try again
         later or contact the help desk. LDAP users change or reset their password
         on the directory, not in this application (see
@@ -222,12 +222,12 @@
 <section class="card" id="help-account">
   <h2>Your account &amp; password <span class="badge all">everyone</span></h2>
   <ul>
-    <li><strong>User &rarr; Change your password</strong> &mdash; enter your
+    <li><strong>User &rarr; Change your password</strong> -- enter your
         current password, then the new one twice.</li>
-    <li><strong>User &rarr; Change your email</strong> &mdash; set or update the
-        address used for password-reset mail (when e-mail is enabled).</li>
+    <li><strong>User &rarr; Change your email</strong> -- set or update the
+        address used for password-reset mail (when email is enabled).</li>
     <li><strong>Password rules.</strong> New passwords must meet this site's
-        policy &mdash; a minimum length and, optionally, required character types
+        policy -- a minimum length and, optionally, required character types
         (upper-case, lower-case, digits, special characters, or a minimum number
         of distinct character classes). The form tells you if a password is too
         weak; the exact rules are set by your administrator.</li>
@@ -237,7 +237,7 @@
     <li><strong>LDAP (directory) accounts.</strong> If your account
         authenticates against a company directory, your password is managed
         there, not here: <strong>Change your password</strong> is disabled and
-        shows a note, and a reset request e-mails you to contact the user help
+        shows a note, and a reset request emails you to contact the user help
         desk rather than a reset link. Change your password through your normal
         directory/Windows process instead.</li>
   </ul>
@@ -257,7 +257,7 @@
     <li>An <strong>unrestricted</strong> user (the built-in <code>admin</code>,
         or anyone holding the special "all sites" code) sees everything.</li>
   </ul>
-  <p>Administrators manage site codes and per-user assignments &mdash; see
+  <p>Administrators manage site codes and per-user assignments -- see
   <a href="#help-sites">Sites</a>.</p>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
 </section>
@@ -282,7 +282,7 @@
         yet). Narrow the list with the <strong>model</strong>
         and <strong>site</strong> drop-downs, the <strong>Device-ID</strong>
         and <strong>Hostname</strong> filter boxes (each matches anywhere in that
-        column), and &mdash; when the SNMP inventory is present &mdash; an
+        column), and -- when the SNMP inventory is present -- an
         <strong>HW Model</strong> drop-down (its <em>(all HW models)</em> default
         includes devices with no model). The site drop-down also offers
         <strong>(no site)</strong>, which
@@ -316,7 +316,7 @@
 <section class="card" id="help-status">
   <h2>Device backup status <span class="badge all">everyone</span></h2>
   <p>The <strong>Device backup status</strong> page shows, for every device, the
-  result of its most recent backup &mdash; read from the small status file each
+  result of its most recent backup -- read from the small status file each
   backup writes. You see the start and end date/time, how long it took, whether
   it succeeded (<em>State</em>) and whether the configuration changed
   (<em>Changed</em>).</p>
@@ -343,7 +343,7 @@
         to this page.</li>
     <li>A <strong>Debug</strong> column with a <strong>View</strong> button
         appears for administrators and for users holding the <em>View device
-        debug logs</em> permission &mdash; see
+        debug logs</em> permission -- see
         <a href="#help-debug">Device debug logs</a>. Downloading and deleting
         those logs is done from Tools, by administrators only.</li>
   </ul>
@@ -352,7 +352,7 @@
 
 <section class="card" id="help-notes">
   <h2>Device notes <span class="badge all">everyone</span></h2>
-  <p>Every device can carry one free-text <strong>note</strong> &mdash; a handy
+  <p>Every device can carry one free-text <strong>note</strong> -- a handy
   place for site contacts, change reminders or quirks.</p>
   <ul>
     <li>A paper-note icon (filled when a note exists) sits in the
@@ -363,7 +363,7 @@
         (Device-ID, the start of the note, the Keep flag and the last-updated
         time), with filters (Device-ID, Keep, date range), paging and a per-row
         delete.</li>
-    <li>Notes honour site access &mdash; a site-limited user sees and edits only
+    <li>Notes honour site access -- a site-limited user sees and edits only
         notes for devices in their sites. The note text is never written to the
         audit log (only that a note was set, cleared or deleted).</li>
     <li>The <strong>Keep</strong> flag protects a note from the admin
@@ -376,35 +376,35 @@
   <h2>Backups for a device <span class="badge all">everyone</span></h2>
   <p>Clicking a device shows all its stored backups, newest first:</p>
   <ul>
-    <li><strong>#</strong> &mdash; the backup's index (1 is newest). Click it to
+    <li><strong>#</strong> -- the backup's index (1 is newest). Click it to
         view that backup's full configuration.</li>
-    <li><strong>Date</strong> and <strong>Time</strong> &mdash; when the backup
+    <li><strong>Date</strong> and <strong>Time</strong> -- when the backup
         was taken, read from the file's own name. The date is
         <code>YYYY-MM-DD</code>; the time includes the timezone (e.g.
         <code>14:35:56 CEST</code>).</li>
-    <li><strong>Size</strong> &mdash; the stored configuration's size. A
+    <li><strong>Size</strong> -- the stored configuration's size. A
         zero-byte (empty) backup row is highlighted in red so it stands out.</li>
-    <li><strong>Path</strong> &mdash; where the file lives in the repository.</li>
+    <li><strong>Path</strong> -- where the file lives in the repository.</li>
   </ul>
   <p>The buttons above the table act on this device:</p>
   <ul>
-    <li><strong>Backup now</strong> &mdash; connects to the device right now and
+    <li><strong>Backup now</strong> -- connects to the device right now and
         fetches a fresh configuration. You confirm first (it opens a live
         connection); a spinner with a running timer shows while it works. The
         full run transcript is shown, and if a notification address is configured
-        a backup-summary e-mail is sent &mdash; exactly as a command-line backup
+        a backup-summary email is sent -- exactly as a command-line backup
         would. Success/failure is taken from the backup's own status, so an
         <em>initial</em> backup (no previous config to compare) is reported as a
         success, not a failure. When it finishes you return to the backup list,
         now including the new backup.</li>
-    <li><strong>Download</strong> &mdash; downloads the backup you picked in the
+    <li><strong>Download</strong> -- downloads the backup you picked in the
         table's <strong>DL</strong> column as a file; if you haven't picked one
         it asks you to select a configuration first. For normal devices it is
         named <code>&lt;Device-ID&gt;-YYMMDD-HHMMSS.cfg</code>; for the
         web-managed switches it is the decoded binary config file.</li>
     <li><strong>Compare selected</strong> / <strong>Side by side selected</strong>
-        &mdash; see <a href="#help-comparing">Comparing backups</a>.</li>
-    <li><strong>Inventory</strong> &mdash; opens a read-only
+        -- see <a href="#help-comparing">Comparing backups</a>.</li>
+    <li><strong>Inventory</strong> -- opens a read-only
         <strong>Inventory data</strong> page for the device: the SNMP-collected
         hardware summary (vendor, model, serial, OS version, stack members), the
         list of components with serial, software and firmware versions, and the
@@ -441,7 +441,7 @@
         <code>&lt;Device-ID&gt;-switch.cfg</code> or
         <code>&lt;Device-ID&gt;-config.cfg</code>), ready to upload to the
         switch's own restore page. That button too needs the
-        <em>download/copy unmasked config</em> right &mdash; without it the page
+        <em>download/copy unmasked config</em> right -- without it the page
         says you do not have the right to download device configurations. The
         Compare buttons are not shown for these.</li>
   </ul>
@@ -454,7 +454,7 @@
     <li>On a device's backup list, tick exactly <strong>two</strong> backups,
         then press a compare button.</li>
     <li><strong>Compare selected</strong> shows a single-column
-        &ldquo;unified&rdquo; diff &mdash; the classic before/after view with
+        &ldquo;unified&rdquo; diff -- the classic before/after view with
         changed lines marked in place.</li>
     <li><strong>Side by side selected</strong> shows a two-column view, older on
         the left and newer on the right, lined up so you can read across; it
@@ -472,14 +472,14 @@
   <p>While <em>Comparing backups</em> (above) compares two versions of the
   <strong>same</strong> device, <strong>Devices &rarr; Compare devices</strong>
   compares the stored configurations of <strong>two different devices</strong>
-  side by side &mdash; useful for checking that a pair of switches, firewalls or
+  side by side -- useful for checking that a pair of switches, firewalls or
   routers really are configured the same way, or for spotting what a new box is
   missing against a known-good one.</p>
   <ul>
     <li>Pick a device on each side. An optional <strong>Site filter</strong>
         narrows the list, and you can type part of a name to filter as you go.
         The devices need <strong>not</strong> be the same model or use the same
-        extractor &mdash; an old-style extractor on one side and a generic
+        extractor -- an old-style extractor on one side and a generic
         (template-driven) device on the other is fine.</li>
     <li>Each side has a <strong>Backup version</strong> selector. It defaults to
         <strong>Latest</strong>; choose an older backup on either side for a
@@ -528,10 +528,10 @@
   appears and you land on its <strong>Overview</strong> after login. The dashboard
   reads the backup history the fetchconfig engine records in the database, so it
   shows live fleet status without opening each device.</p>
-  <p>The Overview (&ldquo;Backup health&rdquo;) has five tiles &mdash;
+  <p>The Overview (&ldquo;Backup health&rdquo;) has five tiles --
   <strong>Total devices</strong>, <strong>Fresh (&le;24h)</strong>,
   <strong>Stale (1&ndash;7d)</strong>, <strong>Failed last run</strong>
-  (auth / timeout / unreachable) and <strong>Never backed up</strong> &mdash; above
+  (auth / timeout / unreachable) and <strong>Never backed up</strong> -- above
   a <strong>Fleet freshness</strong> bar and a <strong>Recently changed &middot;
   last 24&nbsp;h</strong> list. Each panel carries a <strong>scope</strong> pill.</p>
   <div class="note"><span class="lbl">Scope.</span> A <strong>global</strong> (blue)
@@ -542,20 +542,20 @@
 
 <section class="card" id="help-dash-changes">
   <h2>Configuration changes <span class="badge all">everyone</span></h2>
-  <p><strong>Dashboard &rarr; Changes</strong> is about <em>config churn</em> &mdash;
+  <p><strong>Dashboard &rarr; Changes</strong> is about <em>config churn</em> --
   how often device configurations actually change. It shows:</p>
   <ul>
     <li>Headline counts: changes in the <strong>last 7 days</strong> and
         <strong>30 days</strong>, devices <strong>changed in 24&nbsp;h</strong>, and
         devices <strong>stable for a year</strong>.</li>
-    <li><strong>Changes per week &middot; fleet</strong> &mdash; a weekly bar chart
+    <li><strong>Changes per week &middot; fleet</strong> -- a weekly bar chart
         (weeks with an unusual spike are marked).</li>
-    <li><strong>Most-changed devices &middot; 30 days</strong> &mdash; a leaderboard
+    <li><strong>Most-changed devices &middot; 30 days</strong> -- a leaderboard
         of the busiest configurations.</li>
-    <li><strong>Time since last config change</strong> &mdash; buckets from
+    <li><strong>Time since last config change</strong> -- buckets from
         &ldquo;today&rdquo; out to &ldquo;over a year&rdquo;, so you can see what has
         gone quiet.</li>
-    <li><strong>Top&nbsp;N recently changed &middot; last&nbsp;D days</strong> &mdash;
+    <li><strong>Top&nbsp;N recently changed &middot; last&nbsp;D days</strong> --
         a feed of the most recent changes with the <strong>+added / &minus;removed</strong>
         line counts and a <strong>View diff</strong> link straight to the two
         configs. Set N and D with the boxes at the top of the panel.</li>
@@ -570,7 +570,7 @@
 <section class="card" id="help-dash-devices">
   <h2>All devices <span class="badge">admins only</span></h2>
   <p><strong>Dashboard &rarr; All devices</strong> is the full per-device table
-  &mdash; last result, last-changed time, backup count and size &mdash; sortable
+  -- last result, last-changed time, backup count and size -- sortable
   and filterable, with a <strong>CSV</strong> download for reporting. Site-limited
   users see the Overview and Changes for their own sites; the All-devices table is
   for administrators.</p>
@@ -635,9 +635,9 @@
   <p>If the device table has a <strong>directory allow-list</strong> (the
   <code>directory:</code> lines, editable only on the server), the
   <strong>repository</strong> and <strong>template_dir</strong> options become
-  drop-downs of the allowed directories &mdash; each entry shows its
+  drop-downs of the allowed directories -- each entry shows its
   <code>$ALIAS</code> and the directory it expands to, with the resolved path in
-  gray beside the box. When a value matches the one on the model's
+  grey beside the box. When a value matches the one on the model's
   <code>default:</code> line, a blue <strong>default</strong> flag is shown. The
   <code>on_fetch_run</code> option (if allowed) is a directory drop-down plus a
   command field; report options appear on the General parameters tab when a
@@ -661,10 +661,10 @@
   appear after you reload the page. See <a href="#help-templates">Templates</a>.</p>
   <h3>General parameters</h3>
   <p>The <strong>General parameters</strong> tab (shown only to admins and
-  site-unrestricted users) sets who gets the backup-summary e-mail (the
+  site-unrestricted users) sets who gets the backup-summary email (the
   <code>from</code>, <code>to</code> and <code>smtp</code> server, plus optional
   SMTP user/password) and an optional <strong>footer</strong> (the attribution
-  line at the bottom of that e-mail; empty = default). When the
+  line at the bottom of that email; empty = default). When the
   <a href="#help-dashboard">Backup Dashboard</a> is in use, it also holds the
   database (<code>db:</code>) connection fields the fetchconfig engine writes its
   backup history through.</p>
@@ -682,7 +682,7 @@
   </ul>
   <div class="note"><span class="lbl">Note.</span> If someone else changed the
   table while you were editing, the save is refused so your edits can't overwrite
-  theirs &mdash; reload and redo them.</div>
+  theirs -- reload and redo them.</div>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
 </section>
 
@@ -692,9 +692,9 @@
   editor showing the whole device list, one device per line, with passwords in
   plain text. It is quick for adding or changing many devices at once.</p>
   <div class="note warn"><span class="lbl">Careful.</span> Saving
-  <strong>replaces the entire device list</strong> with what's in the box &mdash;
+  <strong>replaces the entire device list</strong> with what's in the box --
   a line you remove is deleted, and an empty box removes all devices. The
-  defaults and e-mail settings are not affected. You confirm first, and if any
+  defaults and email settings are not affected. You confirm first, and if any
   line is invalid nothing is saved and the problems are listed.</div>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
 </section>
@@ -702,7 +702,7 @@
 <section class="card" id="help-rename-device">
   <h2>Rename device-id <span class="badge">all-sites editors</span></h2>
   <p><strong>Setup devices &rarr; Rename device-id</strong> changes a device's id
-  <strong>everywhere</strong> at once &mdash; in the device table, in the stored
+  <strong>everywhere</strong> at once -- in the device table, in the stored
   backup files on disk, and (if the backup history database is in use) in the
   dashboard history. Use it when a device is renamed and you want its whole backup
   history to follow the new name rather than start over.</p>
@@ -741,18 +741,18 @@
   <strong>Used</strong> column (whether a device currently uses it) and the
   actions:</p>
   <ul>
-    <li><strong>View</strong> &mdash; open the template read-only, with syntax
+    <li><strong>View</strong> -- open the template read-only, with syntax
         highlighting.</li>
-    <li><strong>Edit</strong> &mdash; open the split editor (see below).</li>
-    <li><strong>Rename</strong> &mdash; rename an <em>unused</em> template within
+    <li><strong>Edit</strong> -- open the split editor (see below).</li>
+    <li><strong>Rename</strong> -- rename an <em>unused</em> template within
         its directory. A popup asks for the new name (prefilled with the current
         one); it must be a valid <code>model=</code> value and must not already
         exist. The button is greyed out while a device still uses the template,
-        for the same reason as Delete &mdash; the name is what the device matches
+        for the same reason as Delete -- the name is what the device matches
         on. The backup is carried over to the new name.</li>
-    <li><strong>Download</strong> &mdash; save the template file to your
+    <li><strong>Download</strong> -- save the template file to your
         computer.</li>
-    <li><strong>Delete</strong> &mdash; remove an <em>unused</em> template (and
+    <li><strong>Delete</strong> -- remove an <em>unused</em> template (and
         its backup). The button is greyed out while a device still uses the
         template; what is in use is re-checked at the moment you delete.</li>
   </ul>
@@ -778,8 +778,8 @@
   (especially any <code># TODO</code> markers), and test it against the device with
   the <code>generic</code> model before relying on it.</div>
   <p>If your administrator has installed them, the block also offers a
-  <strong>Session recorder</strong> download &mdash; <code>record_session.exe</code>
-  for Windows and the <code>record_session.py</code> source &mdash; for capturing the
+  <strong>Session recorder</strong> download -- <code>record_session.exe</code>
+  for Windows and the <code>record_session.py</code> source -- for capturing the
   <code>.hex</code> session in the first place. A SHA-256 is shown beside each
   download. The Windows executable is unsigned, so SmartScreen or antivirus may
   warn on first run.</p>
@@ -798,7 +798,7 @@
         tab.</li>
   </ul>
   <div class="note"><span class="lbl">Note.</span> The syntax check is structural
-  only &mdash; it confirms the template's grammar, not that it actually drives
+  only -- it confirms the template's grammar, not that it actually drives
   your device. Always test a changed or uploaded template against the real
   hardware.</div>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
@@ -818,18 +818,18 @@
 <section class="card" id="help-users">
   <h2>Users <span class="badge">admins only</span></h2>
   <ul>
-    <li><strong>User &rarr; Users</strong> lists username, e-mail, an Admin
+    <li><strong>User &rarr; Users</strong> lists username, email, an Admin
         indicator, an <strong>Auth</strong> column (<code>local</code> or
         <code>LDAP</code>), a <strong>Reset password</strong> button and a
         <strong>Tools</strong> column with <strong>Edit</strong>,
         <strong>Rename</strong> and <strong>Delete</strong>. Click a username (or
         Edit) to open its edit page.</li>
-    <li><strong>Add user</strong> &mdash; create an account with a username,
-        password and optional e-mail. It starts with no special permissions; you
+    <li><strong>Add user</strong> -- create an account with a username,
+        password and optional email. It starts with no special permissions; you
         are taken to its edit page to set them. (When LDAP is enabled you can
         create the account as an LDAP account; see
         <a href="#help-ldap">LDAP authentication</a>.)</li>
-    <li><strong>Edit user</strong> &mdash; one page sets the e-mail, the
+    <li><strong>Edit user</strong> -- one page sets the email, the
         <em>authentication method</em> (local password or LDAP, when LDAP is
         enabled) and permissions (<em>Administrator</em>, which overrides the
         individual rights; <em>edit device table</em>; <em>download full
@@ -837,17 +837,17 @@
         sites with a button to the <a href="#help-sites">sites editor</a>, and
         resets the password. Save writes everything at once; Cancel/Return warn
         about unsaved changes.</li>
-    <li><strong>Rename</strong> &mdash; changes an account's username, carrying
+    <li><strong>Rename</strong> -- changes an account's username, carrying
         its site access, audit history and other records across. This is mainly
         used to turn a short login name into the full <code>name@domain</code> an
         LDAP sign-in needs. The <code>admin</code> account cannot be renamed.</li>
     <li><strong>Reset password</strong> sets a new password for a user without
-        their old one &mdash; greyed out for <code>admin</code> (whose password is
+        their old one -- greyed out for <code>admin</code> (whose password is
         only changed the normal way) and for LDAP accounts (managed on the
         directory).</li>
     <li><strong>Delete</strong> removes an account; the <code>admin</code>
         account can never be deleted.</li>
-    <li>Each account's <strong>e-mail address must be unique</strong>; saving an
+    <li>Each account's <strong>email address must be unique</strong>; saving an
         address already used by another account is refused.</li>
   </ul>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
@@ -860,18 +860,18 @@
   feature is off unless your administrator has enabled it, and it is managed in
   two places.</p>
   <ul>
-    <li><strong>User &rarr; LDAP</strong> &mdash; the directory servers. Each
+    <li><strong>User &rarr; LDAP</strong> -- the directory servers. Each
         entry has a name, an <strong>Enable</strong> switch, a primary host (and
         optional secondary), an encryption mode (<strong>LDAPS</strong> implicit
         TLS on 636, <strong>STARTTLS</strong> on 389, or plain <strong>LDAP</strong>
-        only if your site explicitly allows it), a timeout, and &mdash; for the
-        encrypted modes &mdash; an uploaded <strong>root CA certificate</strong>.
+        only if your site explicitly allows it), a timeout, and -- for the
+        encrypted modes -- an uploaded <strong>root CA certificate</strong>.
         The certificate is shown in an About-style dialog (subject, issuer,
         validity, fingerprint). A <strong>Test connection</strong> button binds a
         username and password you type and reports each step (TLS, cipher, peer
         certificate, and the bind result in green or red) without saving anything.
         A server that is still assigned to a user cannot be deleted.</li>
-    <li><strong>Per-user</strong> &mdash; on a user's <a href="#help-users">edit
+    <li><strong>Per-user</strong> -- on a user's <a href="#help-users">edit
         page</a>, set <em>Authentication</em> to <strong>LDAP</strong> and pick the
         server. The username must be the full directory name
         (<code>name@domain</code>), because it is sent to the directory exactly as
@@ -883,7 +883,7 @@
         &ldquo;ignore certificate&rdquo; option. A blank password is rejected
         before any attempt. An LDAP user's local password is replaced with an
         unusable random value, so the account can only be used via the directory.</li>
-    <li><strong>For the user</strong> &mdash; an LDAP user logs in with their
+    <li><strong>For the user</strong> -- an LDAP user logs in with their
         directory credentials, cannot change their password in the app, and on a
         reset request is told to contact the help desk. If the directory is
         unreachable they see &ldquo;Login is currently not possible&rdquo; rather
@@ -955,27 +955,27 @@
   the "delete" actions confirm first, show the result like a backup run, and
   cannot be undone.</p>
   <ul>
-    <li><strong>Orphaned backup cleanup</strong> &mdash; backups on disk whose
+    <li><strong>Orphaned backup cleanup</strong> -- backups on disk whose
         device is no longer in the device table (decommissioned or renamed).
         Check lists them; Delete removes them.</li>
-    <li><strong>Empty directory cleanup</strong> &mdash; date or per-device
+    <li><strong>Empty directory cleanup</strong> -- date or per-device
         directories left with no files in them. Check lists; Delete removes.</li>
-    <li><strong>Empty backup cleanup</strong> &mdash; scans every device for
+    <li><strong>Empty backup cleanup</strong> -- scans every device for
         zero-byte backup files (a fetch that connected but saved nothing). Check
         lists; Delete removes.</li>
-    <li><strong>Check devices for consistent backup suffixes</strong> &mdash;
+    <li><strong>Check devices for consistent backup suffixes</strong> --
         lists devices whose backups don't all share the same filename suffix, or
         whose suffix doesn't match the configured one. Press
         <strong>Start scan</strong> (a progress bar shows how far along, and you
         can Cancel) and each affected device is listed with its details.</li>
-    <li><strong>Devices without backups</strong> &mdash; press
+    <li><strong>Devices without backups</strong> -- press
         <strong>Start scan</strong> (a progress bar shows how far along, and you
-        can Cancel) to list devices that have never been backed up &mdash; a quick
+        can Cancel) to list devices that have never been backed up -- a quick
         way to find devices needing an initial <em>Backup now</em>.</li>
-    <li><strong>Check site assignment</strong> &mdash; lists devices with no
+    <li><strong>Check site assignment</strong> -- lists devices with no
         <code>site=</code> tag (shown with a red placeholder in the editor), so
         you can assign them.</li>
-    <li><strong>Orphaned notes cleanup</strong> &mdash; removes notes whose device
+    <li><strong>Orphaned notes cleanup</strong> -- removes notes whose device
         is no longer in the table, unless the note's <strong>Keep</strong> flag is
         set.</li>
   </ul>
@@ -991,7 +991,7 @@
     <li>On <a href="#help-status">Device backup status</a> a
         <strong>Debug</strong> column offers <strong>View</strong>, greyed out
         when the device has no debug file. It follows the <em>file</em>, not
-        the <code>debug</code> option &mdash; a device set back to
+        the <code>debug</code> option -- a device set back to
         <code>debug=off</code> keeps the log written while it was on.</li>
     <li><strong>Who may do what:</strong> viewing needs the <em>View device
         debug logs</em> permission on your account (administrators have it
@@ -1010,11 +1010,11 @@
         other side.</li>
     <li><strong>SSH log hidden</strong> / <strong>SSH log shown</strong>
         controls the ssh client's own messages (<code>debug1: ...</code> and
-        the like). They are hidden by default &mdash; on an ssh device they are
+        the like). They are hidden by default -- on an ssh device they are
         most of the file and none of it is traffic with the device. The
         <code>#</code> lines that mark the session stay visible either way.</li>
     <li><strong>Transcript</strong> reassembles the bytes into a readable
-        session &mdash; usually easier than the hex, because some devices are
+        session -- usually easier than the hex, because some devices are
         typed one character at a time and each character is its own dump
         line.</li>
     <li><strong>Copy</strong> copies the log as shown, with the original
@@ -1032,7 +1032,7 @@
   <p><strong>A debug log can contain the device password.</strong> It records
   the whole session. fetchconfig normally keeps the password out of it and
   leaves <code># [secret sent - not logged]</code> in its place, but that
-  depends on the device model doing it &mdash; fetchconfig-web cannot mask a
+  depends on the device model doing it -- fetchconfig-web cannot mask a
   password inside a hex dump. Treat these files as sensitive: only
   administrators can see them, every view and deletion is recorded in the
   <a href="#help-audit">audit log</a>, and after changing a password that may
@@ -1045,7 +1045,7 @@
   <p><strong>Tools &rarr; Disk space</strong> shows the free space in the
   repository directories and the report directory, grouped by filesystem (one
   table per filesystem). Directories sharing a filesystem show the size figures
-  once (black on the first, gray on the rest). It needs the optional
+  once (black on the first, grey on the rest). It needs the optional
   <code>Filesys::Df</code> Perl module; if that is missing the tool explains how
   to install it.</p>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
@@ -1056,7 +1056,7 @@
   <p><strong>Tools &rarr; Show fetchconfig-web.cfg</strong> is a read-only table
   of every setting in <code>/etc/fetchconfig-web.cfg</code> (Status, Option,
   Value, Default, Range), grouped by the file's <code># --- title ---</code>
-  headings, followed by settings not in the file (gray, default applies).
+  headings, followed by settings not in the file (grey, default applies).
   <em>invalid</em> (red) marks an unknown or obsolete key, a value outside its
   range, or an earlier duplicate. The database password is shown as
   <code>****</code>.</p>
@@ -1064,13 +1064,13 @@
 </section>
 
 <section class="card" id="help-email">
-  <h2>E-mail setup &amp; report logo <span class="badge">admins only</span></h2>
+  <h2>Email setup &amp; report logo <span class="badge">admins only</span></h2>
   <ul>
-    <li><strong>Verify email setup</strong> &mdash; checks the e-mail
+    <li><strong>Verify email setup</strong> -- checks the email
         configuration (SMTP server, sender, authentication) and can send a test
         message, so you can confirm backup-summary and password-reset mail will
         work before relying on it.</li>
-    <li><strong>Upload report logo</strong> &mdash; upload a logo image into the
+    <li><strong>Upload report logo</strong> -- upload a logo image into the
         report directory and manage the logos already there. Accepted:
         <code>.png</code>/<code>.jpg</code>/<code>.gif</code>, 100&nbsp;KB max
         (suggested 250&times;50&nbsp;px); the content is verified to really be an
@@ -1086,10 +1086,10 @@
   <p><strong>Tools &rarr; Show schedule</strong> is a read-only helper for the
   scheduled (cron) backup, in two panels:</p>
   <ul>
-    <li><strong>Current schedule</strong> &mdash; the configured schedule user's
+    <li><strong>Current schedule</strong> -- the configured schedule user's
         crontab, with the fetchconfig lines parsed out so you can see when the
         backup runs.</li>
-    <li><strong>Build a crontab entry</strong> &mdash; compose a schedule line from
+    <li><strong>Build a crontab entry</strong> -- compose a schedule line from
         drop-downs and copy it to paste into the crontab yourself.</li>
   </ul>
   <p>The tool never changes the crontab. If the schedule settings are not
@@ -1116,9 +1116,9 @@
   <h2>Help menu &amp; About</h2>
   <p>The <strong>Help</strong> menu has a fixed shape:</p>
   <ul>
-    <li><strong>Help</strong> &mdash; this user guide.</li>
-    <li><strong>fetchconfig-web &mdash; additional help</strong> and
-        <strong>fetchconfig &mdash; additional help</strong> &mdash; the extra
+    <li><strong>Help</strong> -- this user guide.</li>
+    <li><strong>fetchconfig-web -- additional help</strong> and
+        <strong>fetchconfig -- additional help</strong> -- the extra
         HTML documents your administrator has installed in the help tree (the
         manuals, change log, licence, and so on). Each entry's label comes from
         the document's title, and each opens in a new browser tab. A section shows
@@ -1127,7 +1127,7 @@
         holds more, the section shows a single <em>too many help documents
         in &lt;directory&gt;</em> note instead of a menu, and your administrator
         needs to thin the directory out.</li>
-    <li><strong>About</strong> &mdash; opens the About dialog (also reachable from
+    <li><strong>About</strong> -- opens the About dialog (also reachable from
         the program icon on the far left), showing the program version(s),
         copyright, the installed <code>fetchconfig.pl</code> version, the applied
         database schema version, the run mode
@@ -1138,8 +1138,8 @@
 
 <section class="card" id="help-navigation">
   <h2>Getting around long pages</h2>
-  <p>On pages that can get long &mdash; the device list, the device table and its
-  editors, a backup's configuration, the comparisons, and the Tools pages &mdash;
+  <p>On pages that can get long -- the device list, the device table and its
+  editors, a backup's configuration, the comparisons, and the Tools pages --
   a small pair of <strong>&#9650; Top</strong> / <strong>&#9660; Bottom</strong>
   buttons floats in the bottom-right corner. Use them to jump straight to either
   end without scrolling.</p>
@@ -1151,7 +1151,7 @@
   <p>A few things worth knowing about how the application protects your data:</p>
   <ul>
     <li><strong>Password masking.</strong> Anything that looks like a stored
-        secret is shown as <code>?***?</code> throughout &mdash; config views,
+        secret is shown as <code>?***?</code> throughout -- config views,
         diffs, the device table, reports. The underlying files are never
         changed; masking is display-only. Seeing an unmasked config or report
         needs an explicit per-user right, and every such view is audited.</li>
@@ -1181,8 +1181,8 @@
     <li><strong>Google Chrome</strong> 51 or newer (2016)</li>
   </ul>
   <p>Any current release of these works, as do other Chromium-based browsers
-  (Opera, Brave, Vivaldi&hellip;) and Safari 10.1 or newer. Static pages &mdash; logging
-  in, viewing devices and backups &mdash; work without JavaScript, but the
+  (Opera, Brave, Vivaldi&hellip;) and Safari 10.1 or newer. Static pages -- logging
+  in, viewing devices and backups -- work without JavaScript, but the
   filter, sorting and the device-table editor will not.</p>
   <a class="backtop" href="#help-top">&#8593; Back to top</a>
 </section>
@@ -1198,7 +1198,7 @@
         password; type a new one to change it.</li>
     <li><strong>My save says &ldquo;the device table changed on disk&rdquo;.</strong>
         Someone else, or a scheduled job, wrote the table while you were editing, so
-        nothing was saved. Reload the editor and redo your change &mdash; this guard
+        nothing was saved. Reload the editor and redo your change -- this guard
         stops two people overwriting each other.</li>
     <li><strong>A change I just made isn't showing.</strong> Your browser cached the
         page's script; hard-reload with <kbd>Ctrl</kbd>+<kbd>F5</kbd>.</li>
@@ -1211,8 +1211,8 @@
 
 <section class="card" id="help-support">
   <h2>Getting help</h2>
-  <p>For anything not covered here &mdash; a device that won't back up, a login
-  problem, an empty or missing backup, or a feature request &mdash; contact your
+  <p>For anything not covered here -- a device that won't back up, a login
+  problem, an empty or missing backup, or a feature request -- contact your
   fetchconfig-web administrator. Deeper reference material (the full manual, the
   template-engine guide and the fetchconfig documentation) is in the
   <strong>Help</strong> menu's <em>additional help</em> sections when your
