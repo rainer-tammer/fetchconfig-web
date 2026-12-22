@@ -229,7 +229,12 @@
     /* A mermaid block is a <pre>, so it would otherwise inherit the dark code
        background/border/padding. Render the diagram on the page background. */
     margin:1.5rem 0;
-    text-align:center;
+    display:flex;
+    /* Center a diagram that fits; the "safe" keyword falls back to left-
+       alignment when the diagram is wider than the container, so its left edge
+       stays reachable and overflow-x scrolls from the start instead of clipping
+       it (plain centering would hide the left edge of an oversized diagram). */
+    justify-content:safe center;
     background:transparent;
     color:inherit;
     border:0;
